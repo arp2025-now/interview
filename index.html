@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>הכנה לראיון — הכוורת</title>
+<style>
+  :root {
+    --bg: #0f0f14;
+    --surface: #1a1a24;
+    --surface2: #22223a;
+    --border: #2e2e45;
+    --accent: #7c6af7;
+    --accent2: #4f9ef8;
+    --accent3: #f7a26a;
+    --success: #4fd1a0;
+    --text: #e8e8f0;
+    --muted: #8888aa;
+    --red: #f76a7c;
+    --radius: 14px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Segoe UI', 'Arial Hebrew', Tahoma, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    direction: rtl;
+  }
+
+  /* ── Header ── */
+  .hero {
+    background: linear-gradient(135deg, #1e1535 0%, #162040 50%, #1a2035 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 28px 24px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 30% 50%, rgba(124,106,247,.15) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 30%, rgba(79,158,248,.12) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(124,106,247,.2);
+    border: 1px solid rgba(124,106,247,.4);
+    color: #a99cf7;
+    font-size: 12px;
+    padding: 4px 14px;
+    border-radius: 99px;
+    margin-bottom: 12px;
+    letter-spacing: .5px;
+  }
+  .hero h1 {
+    font-size: clamp(20px, 4vw, 30px);
+    font-weight: 800;
+    letter-spacing: -.5px;
+    margin-bottom: 6px;
+    background: linear-gradient(90deg, #c4b9ff, #7c6af7, #4f9ef8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-sub {
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  /* ── Layout ── */
+  .app {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    max-width: 1100px;
+    margin: 0 auto;
+    gap: 24px;
+    padding: 24px 16px;
+    align-items: start;
+  }
+  @media (max-width: 720px) {
+    .app { grid-template-columns: 1fr; }
+    .sidebar { display: none; }
+  }
+
+  /* ── Sidebar ── */
+  .sidebar {
+    position: sticky;
+    top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .sidebar-title {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+    padding: 0 10px 8px;
+    font-weight: 700;
+  }
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 14px;
+    color: var(--muted);
+    transition: all .2s;
+    border: 1px solid transparent;
+    background: none;
+    width: 100%;
+    text-align: right;
+  }
+  .nav-item:hover { background: var(--surface); color: var(--text); }
+  .nav-item.active {
+    background: rgba(124,106,247,.15);
+    border-color: rgba(124,106,247,.3);
+    color: #a99cf7;
+    font-weight: 600;
+  }
+  .nav-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--border);
+    flex-shrink: 0;
+    transition: background .2s;
+  }
+  .nav-item.active .nav-dot { background: var(--accent); }
+
+  /* Progress bar in sidebar */
+  .progress-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    margin-top: 8px;
+  }
+  .progress-label {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .progress-bar {
+    background: var(--border);
+    border-radius: 99px;
+    height: 6px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    height: 100%;
+    border-radius: 99px;
+    transition: width .5s ease;
+  }
+
+  /* ── Main content ── */
+  .main { min-width: 0; }
+
+  /* Section */
+  .section {
+    margin-bottom: 20px;
+    scroll-margin-top: 20px;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    padding: 12px 16px;
+    background: var(--surface);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: border-color .2s;
+  }
+  .section-header:hover { border-color: rgba(124,106,247,.4); }
+  .section-icon {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 17px;
+    flex-shrink: 0;
+  }
+  .section-title { font-size: 16px; font-weight: 700; flex: 1; }
+  .section-count {
+    font-size: 12px;
+    background: rgba(124,106,247,.2);
+    color: #a99cf7;
+    padding: 2px 10px;
+    border-radius: 99px;
+    font-weight: 600;
+  }
+  .section-chevron {
+    color: var(--muted);
+    font-size: 14px;
+    transition: transform .3s;
+  }
+  .section-chevron.open { transform: rotate(180deg); }
+  .section-body { display: flex; flex-direction: column; gap: 10px; }
+
+  /* Question card */
+  .q-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: border-color .2s;
+  }
+  .q-card:hover { border-color: rgba(124,106,247,.35); }
+  .q-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 16px;
+    cursor: pointer;
+  }
+  .q-num {
+    width: 26px; height: 26px;
+    border-radius: 8px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .q-card.done .q-num {
+    background: rgba(79,209,160,.15);
+    border-color: rgba(79,209,160,.3);
+    color: var(--success);
+  }
+  .q-text { font-size: 14px; font-weight: 600; flex: 1; line-height: 1.5; }
+  .q-toggle {
+    color: var(--muted);
+    font-size: 11px;
+    flex-shrink: 0;
+    margin-top: 4px;
+    white-space: nowrap;
+  }
+
+  .q-body {
+    padding: 0 16px 16px 16px;
+    border-top: 1px solid var(--border);
+    display: none;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 0;
+  }
+  .q-body.open { display: flex; }
+
+  .answer-box {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    font-size: 13.5px;
+    line-height: 1.8;
+    color: #d0d0e8;
+  }
+  .answer-box p { margin-bottom: 8px; }
+  .answer-box p:last-child { margin-bottom: 0; }
+  .answer-box strong { color: #c4b9ff; }
+  .answer-box ul { padding-right: 18px; }
+  .answer-box li { margin-bottom: 5px; }
+
+  /* ── Practice mode ── */
+  .practice-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+  .rec-btn {
+    display: flex; align-items: center; gap: 8px;
+    padding: 7px 16px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 13px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all .2s;
+    white-space: nowrap;
+  }
+  .rec-btn:hover { border-color: var(--accent); color: #a99cf7; }
+  .rec-btn.recording {
+    background: rgba(247,106,124,.15);
+    border-color: rgba(247,106,124,.5);
+    color: var(--red);
+    animation: pulse .9s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(247,106,124,0); }
+    50% { box-shadow: 0 0 0 6px rgba(247,106,124,.2); }
+  }
+  .rec-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: currentColor;
+    flex-shrink: 0;
+  }
+  .transcript-area {
+    flex: 1;
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 24px;
+  }
+  .transcript-area.empty { color: var(--muted); font-style: italic; }
+  .clear-btn {
+    background: none;
+    border: none;
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 16px;
+    line-height: 1;
+    padding: 2px 4px;
+    border-radius: 4px;
+    transition: color .15s;
+  }
+  .clear-btn:hover { color: var(--text); }
+
+  /* Chips */
+  .tips-grid { display: flex; flex-direction: column; gap: 8px; }
+  .tip-item {
+    display: flex; gap: 10px; align-items: flex-start;
+    padding: 10px 14px;
+    background: var(--surface2);
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    font-size: 13.5px;
+    line-height: 1.6;
+  }
+  .tip-icon { flex-shrink: 0; font-size: 16px; margin-top: 1px; }
+
+  /* Glossary */
+  .glossary-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  @media (max-width: 600px) { .glossary-grid { grid-template-columns: 1fr; } }
+  .gloss-item {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .gloss-term {
+    font-weight: 700;
+    font-size: 13px;
+    color: #a99cf7;
+    margin-bottom: 4px;
+  }
+  .gloss-def { font-size: 12.5px; color: var(--muted); line-height: 1.6; }
+
+  /* Done checkmark */
+  .mark-done-btn {
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 5px 12px;
+    border-radius: 7px;
+    font-size: 12px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all .2s;
+    margin-right: auto;
+  }
+  .mark-done-btn:hover { border-color: var(--success); color: var(--success); }
+  .q-card.done .mark-done-btn {
+    background: rgba(79,209,160,.1);
+    border-color: rgba(79,209,160,.3);
+    color: var(--success);
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-badge">ראיון עבודה</div>
+  <h1>הכנה לראיון — ארגון הכוורת</h1>
+  <p class="hero-sub">אחראי/ת מערכות מידע | 50% משרה | Monday · Make · Fillout · Smoove</p>
+</div>
+
+<div class="app">
+  <aside class="sidebar">
+    <div class="sidebar-title">נושאים</div>
+    <button class="nav-item active" onclick="scrollTo('sec-open')">
+      <span class="nav-dot"></span>פתיחה ורקע
+    </button>
+    <button class="nav-item" onclick="scrollTo('sec-a')">
+      <span class="nav-dot"></span>א — נגישות
+    </button>
+    <button class="nav-item" onclick="scrollTo('sec-b')">
+      <span class="nav-dot"></span>ב — החלפת Fillout
+    </button>
+    <button class="nav-item" onclick="scrollTo('sec-c')">
+      <span class="nav-dot"></span>ג — ארכיטקטורה
+    </button>
+    <button class="nav-item" onclick="scrollTo('sec-trap')">
+      <span class="nav-dot"></span>שאלות "לכידה"
+    </button>
+    <button class="nav-item" onclick="scrollTo('sec-ask')">
+      <span class="nav-dot"></span>שאלות לשאול אותם
+    </button>
+    <button class="nav-item" onclick="scrollTo('sec-tips')">
+      <span class="nav-dot"></span>טיפים לראיון
+    </button>
+    <button class="nav-item" onclick="scrollTo('sec-glossary')">
+      <span class="nav-dot"></span>מילון מונחים
+    </button>
+
+    <div class="progress-card">
+      <div class="progress-label">
+        <span>תרגלתי</span>
+        <span id="progress-text">0 / 0</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main" id="main-content">
+
+    <!-- SECTION: פתיחה -->
+    <div class="section" id="sec-open">
+      <div class="section-header" onclick="toggleSection(this)">
+        <div class="section-icon" style="background:rgba(124,106,247,.15)">👋</div>
+        <span class="section-title">פתיחה ורקע</span>
+        <span class="section-count">2</span>
+        <span class="section-chevron open">▾</span>
+      </div>
+      <div class="section-body">
+        <div class="q-card" data-id="q1">
+          <div class="q-header" onclick="toggleCard(this)">
+            <div class="q-num">1</div>
+            <div class="q-text">"ספרי לנו על עצמך ולמה בא לך לעבוד אצלנו"</div>
+            <div class="q-toggle">תשובה ▾</div>
+          </div>
+          <div class="q-body">
+            <div class="answer-box">
+              <p><strong>נקודות להדגיש:</strong></p>
+              <ul>
+                <li>רקע פיננסי (רו"ח לשעבר) + מיומנויות טכניות = נדיר. מבינה גם את הצד העסקי וגם איך לבנות מערכות.</li>
+                <li>חיבור לארגון: ארגון שמנהל אירועים, חברים, ורשימות תפוצה — בדיוק הסביבה שבה ראיתי כמה בלגן יכול לעלות ביוקר.</li>
+                <li>50%: כנות — יש לי עסק עצמאי, וזה דווקא יתרון. עובדת עם עסקים שמנהלים מערכות דומות ביומיום.</li>
+              </ul>
+            </div>
+            <div class="practice-bar">
+              <button class="rec-btn" onclick="toggleRecording(this, 'q1')"><span class="rec-dot"></span>הקלטה</button>
+              <div class="transcript-area empty" id="t-q1">לחצי על הקלטה ותני תשובה בקול רם...</div>
+              <button class="clear-btn" onclick="clearTranscript('q1')" title="נקה">✕</button>
+            </div>
+            <button class="mark-done-btn" onclick="markDone(this)">✓ תרגלתי</button>
+          </div>
+        </div>
+
+        <div class="q-card" data-id="q2">
+          <div class="q-header" onclick="toggleCard(this)">
+            <div class="q-num">2</div>
+            <div class="q-text">"למה 50% ולא משרה מלאה?"</div>
+            <div class="q-toggle">תשובה ▾</div>
+          </div>
+          <div class="q-body">
+            <div class="answer-box">
+              <p>"50% זה בדיוק מה שאני מחפשת עכשיו, ואני מתכוונת להשקיע את ה-50% האלה בצורה מלאה, לא להיות עם ראש במקום אחר."</p>
+              <p><strong>להוסיף:</strong> "מביאה ניסיון מהשטח ביומיום — לא רק ידע תיאורטי. זה לא מגבלה — זה יתרון."</p>
+            </div>
+            <div class="practice-bar">
+              <button class="rec-btn" onclick="toggleRecording(this, 'q2')"><span class="rec-dot"></span>הקלטה</button>
+              <div class="transcript-area empty" id="t-q2">לחצי על הקלטה ותני תשובה בקול רם...</div>
+              <button class="clear-btn" onclick="clearTranscript('q2')" title="נקה">✕</button>
+            </div>
+            <button class="mark-done-btn" onclick="markDone(this)">✓ תרגלתי</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION: נגישות -->
+    <div class="section" id="sec-a">
+      <div class="section-header" onclick="toggleSection(this)">
+        <div class="section-icon" style="background:rgba(79,158,248,.15)">♿</div>
+        <span class="section-title">חלק א — נגישות</span>
+        <span class="section-count">4</span>
+        <span class="section-chevron open">▾</span>
+      </div>
+      <div class="section-body">
+        <div class="q-card" data-id="q3">
+          <div class="q-header" onclick="toggleCard(this)">
+            <div class="q-num">3</div>
+            <div class="q-text">"למה בחרת בנגישות כנושא מרכזי?"</div>
+            <div class="q-toggle">תשובה ▾</div>
+          </div>
+          <div class="q-body">
+            <div class="answer-box">
+              <ul>
+                <li>זו לא רק בעיה UX — זו <strong>חשיפה משפטית</strong>. חוק שוויון זכויות לאנשים עם מוגבלות חל גם על ארגונים.</li>
+                <li>ארגון שמדבר על קהילה ומשתתפות — חסם נגישות <strong>סותר את הערכים שלו</strong>.</li>
+              </ul>
+            </div>
+            <div class="practice-bar">
+              <button class="rec-btn" onclick="toggleRecording(this, 'q3')"><span class="rec-dot"></span>הקלטה</button>
+              <div class="transcript-area empty" id="t-q3">לחצי על הקלטה...</div>
+              <button class="clear-btn" onclick="clearTranscript('q3')" title="נקה">✕</button>
+            </div>
+            <button class="mark-done-btn" onclick="markDone(this)">✓ תרגלתי</button>
+          </div>
+        </div>
+
+        <div class="q-card" data-id="q4">
+          <div class="q-header" onclick="toggleCard(this)">
+            <div class="q-num">4</div>
+            <div class="q-text">"מה WCAG 2.1 AA ולמה זה רלוונטי?"</div>
+            <div class="q-toggle">תשובה ▾</div>
+          </div>
+          <div class="q-body">
+            <div class="answer-box">
+              <p>Web Content Accessibility Guidelines — תקן בינלאומי. AA זה הרף שמרבית החוקים דורשים. <strong>ישראל אימצה את זה דרך ת"י 5568.</strong></p>
+              <p>לא צריך לזכור את כל ה-criteria — חשוב לדעת שיש תקן, שזה מדיד, ושיש כלים לבדוק: <strong>WAVE, axe DevTools</strong> — חינמיים, עובדים על כל אתר.</p>
+            </div>
+            <div class="practice-bar">
+              <button class="rec-btn" onclick="toggleRecording(this, 'q4')"><span class="rec-dot"></span>הקלטה</button>
+              <div class="transcript-area empty" id="t-q4">לחצי על הקלטה...</div>
+              <button class="clear-btn" onclick="clearTranscript('q4')" title="נקה">✕</button>
+            </div>
+            <button class="mark-done-btn" onclick="markDone(this)">✓ תרגלתי</button>
+          </div>
+        </div>
+
+        <div class="q-card" data-id="q5">
+          <div class="q-header" onclick="toggleCard(this)">
+            <div class="q-num">5</div>
+            <div class="q-text">"מה היה הצעד הראשון שלך אם היית כבר בתפקיד?"</div>
+            <div class="q-toggle">תשובה ▾</div>
+          </div>
+          <div class="q-body">
+            <div class="answer-box">
+              <ul>
+                <li><strong>1.</strong> הרצה של WAVE על טופס הרישום תוך 10 דקות — מקבלת תמונה מיידית.</li>
+                <li><strong>2.</strong> פנייה ל-Fillout לשאול על תמיכה בנגישות — יש לכלי תיעוד כזה?</li>
+                <li><strong>3.</strong> בהתאם לתשובה — החלטה: לתקן בתוך הכלי הנוכחי, או להזיז לכלי אחר.</li>
+              </ul>
+            </div>
+            <div class="practice-bar">
+              <button class="rec-btn" onclick="toggleRecording(this, 'q5')"><span class="rec-dot"></span>הקלטה</button>
+              <div class="transcript-area empty" id="t-q5">לחצי על הקלטה...</div>
+              <button class="clear-btn" onclick="clearTranscript('q5')" title="נקה">✕</button>
+            </div>
+            <button class="mark-done-btn" onclick="markDone(this)">✓ תרגלתי</button>
+          </div>
+        </div>
+
+        <div class="q-card" data-id="q6">
+          <div class="q-header" onclick="toggleCard(this)">
+            <div class="q-num">6</div>
+            <div class="q-text">"ומה אם Fillout לא תומכת בנגישות?"</div>
+            <div class="q-toggle">תשובה ▾</div>
+          </div>
+          <div class="q-body">
+            <div class="answer-box">
+              <p>אז זו נקודת הכניסה לשאלה ב' — הנגישות הופכת מ-"בעיה לתקן" ל-<strong>"טיעון להחלפה"</strong>.</p>
+            </div>
+            <div class="practice-bar">
+              <button class="rec-btn" onclick="toggleRecording(this, 'q6')"><span class="rec-dot"></span>הקלטה</button>
+              <div class="transcript-area empty" id="t-q6">לחצי על הקלטה...</div>
+              <button class="clear-btn" onclick="clearTranscript('q6')" title="נקה">✕</button>
+            </div>
+            <button class="mark-done-btn" onclick="markDone(this)">✓ תרגלתי</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION: החלפת Fillout -->
+    <div class="section" id="sec-b">
+      <div class="section-header" onclick="toggleSection(this)">
+        <div class="section-icon" style="background:rgba(247,162,106,.15)">🔄</div>
+        <span class="section-title">חלק ב — החלפת Fillout</span>
+        <span class="section-count">5</span>
+        <span class="section-chevron open">▾</span>
+      </div>
+      <div class="section-body">
+        <div class="q-card" data-id="q7">
+          <div class="q-header" onclick="toggleCard(this)">
+            <div class="q-num">7</div>
+            <div class="q-text">"למה לא פשוט לתקן?"</div>
+            <div class="q-toggle">תשובה ▾</div>
+          </div>
+          <div class="q-body">
+            <div class="answer-box">
+              <p>אפשר לנסות לתקן — אבל אם הכלי עצמו לא תומך בנגישות, <strong>אין מה לתקן</strong>. זה כמו לנסות להנגיש PDF קבוע.</p>
+              <p>בנוסף: השאלה "האם כדאי להחליף?" רלוונטית גם בלי בעיית הנגישות — כדאי לבדוק מדי פעם שהכלי שבחרנו לפני 2 שנים עדיין הכי מתאים.</p>
+            </div>
+            <div class="practice-bar">
+              <button class="rec-btn" onclick="toggleRecording(this, 'q7')"><span class="rec-dot"></span>הקלטה</button>
+              <div class="transcript-area empty" id="t-q7">לחצי על הקלטה...</div>
+              <button class="clear-btn" onclick="clearTranscript('q7')" title="נקה">✕</button>
+            </div>
+            <button class="mark-done-btn" onclick="markDone(this)">✓ תרגלתי</button>
+          </div>
+        </div>
+
+        <div class="q-card" data-id="q8">
+          <div class="q-header" onclick="toggleCard(this)">
+            <div class="q-num">8</div>
+            <div class="q-text">"איזה כלי המלצת ולמה?"</div>
+            <div class="q-toggle">תשובה ▾</div>
+          </div>
+          <div class="q-body">
+            <div class="answer-box">
+              <p><strong>עקרונות:</strong></p>
+              <ul>
+                <li>לא בחרתי לפי מחיר — בחרתי לפי <strong>התאמה לתהליך</strong>. הטופס צריך להתחבר ל-Monday, להפעיל אוטומציה ב-Make, ולשלוח לסמוב.</li>
+                <li>נגישות היא <strong>פיצ'ר בסיסי</strong>, לא תוספת.</li>
+                <li>המיגרציה עצמה היא עבודה — אז הכלי שאבחר צריך להיות כלי <strong>ל-3–5 שנים קדימה</strong>.</li>
+              </ul>
+              <p><strong>כלי מומלץ: JotForm</strong> — נגישות טובה, אינטגרציות עם Make ו-Monday, יש גרסה חינמית.</p>
+            </div>
+            <div class="practice-bar">
+              <button class="rec-btn" onclick="toggleRecording(this, 'q8')"><span class="rec-dot"></span>הקלטה</button>
+              <div class="transcript-area empty" id="t-q8">לחצי על הקלטה...</div>
+              <button class="clear-btn" onclick="clearTranscript('q8')" title="נקה">✕</button>
+            </div>
+            <button class="mark-done-btn" onclick="markDone(this)">✓ תרגלתי</button>
+          </div>
+        </div>
+
+        <div class="q-card" data-id="q9">
+          <div class="q-header" onclick="toggleCard(this)">
+            <div class="q-num">9</div>
+            <div class="q-text">"כמה זמן המיגרציה תיקח?"</div>
+            <div class="q-toggle">תשובה ▾</div>
+          </div>
+          <div class="q-body">
+            <div class="answer-box">
+              <ul>
+                <li>בניה מחדש של הטופס: יום עד יומיים</li>
+                <li>בדיקות אינטגרציות (Make, Monday, Smoove): יום–יומיים</li>
+                <li>הרצה בדיקה + תיקונים: יום</li>
+                <li><strong>בסה"כ: 1–2 שבועות</strong> בזמן ריאלי</li>
+              </ul>
+              <p>הדאטה הישנה ב-Fillout <strong>לא נמחקת</strong> — נשארת לארכיב.</p>
+            </div>
+            <div class="practice-bar">
+              <button class="rec-btn" onclick="toggleRecording(this, 'q9')"><span class="rec-dot"></span>הקלטה</button>
+              <div class="transcript-area empty" id="t-q9">לחצי על הקלטה...</div>
+              <button class="clear-btn" onclick="clearTranscript('q9')" title="נקה">✕</button>
+            </div>
+            <button class="mark-done-btn" onclick="markDone(this)">✓ תרגלתי</button>
+          </div>
+        </div>
+
+        <div class="q-card" data-id="q10">
+          <div class="q-header" onclick="toggleCard(this)">
+            <div class="q-num">10</div>
+            <div class="q-text">"מה הסיכון הגדול ביותר במיגרציה?"</div>
+            <div class="q-toggle">תשובה ▾</div>
+          </div>
+          <div class="q-body">
+            <div class="answer-box">
+              <ul>
+                <li><strong>סדר פעולות:</strong> לא להוריד את הטופס הישן לפני שהחדש עובד ונבדק מקצה לקצה.</li>
+                <li><strong>אינטגרציות Make:</strong> לשחזר כל trigger ולבדוק שמפעיל את הנכון.</li>
+                <li><strong>קישורים שמפוזרים בארגון:</strong> מיילים ישנים, פוסטים, WhatsApp — יש לינקים לטופס הישן. צריך redirect או עדכון.</li>
+              </ul>
+            </div>
+            <div class="practice-bar">
+              <button class="rec-btn" onclick="toggleRecording(this, 'q10')"><span class="rec-dot"></span>הקלטה</button>
+              <div class="transcript-area empty" id="t-q10">לחצי על הקלטה...</div>
+              <button class="clear-btn" onclick="clearTranscript('q10')" title="נקה">✕</button>
+            </div>
+            <button class="mark-done-btn" onclick="markDone(this)">✓ תרגלתי</button>
+          </div>
+        </div>
+
+        <div class="q-card" data-id="q11">
+          <div class="q-header" onclick="toggleCard(this)">
+            <div class="q-num">11</div>
+            <div class="q-text">"מה עם תקציב?"</div>
+            <div class="q-toggle">תשובה ▾</div>
+          </div>
+          <div class="q-body">
+            <div class="answer-box">
+              <ul>
+                <li><strong>JotForm:</strong> גרסה חינמית עד 5 טפסים ו-100 submissions/חודש.</li>
+                <li><strong>Google Forms:</strong> חינמי לחלוטין, נגישות בינונית, אינטגרציה עם Make דרך webhook.</li>
+              </ul>
+              <p><strong>המסר:</strong> פתרון בסיסי אפשרי בלי עלות. שדרוג — תלוי נפח.</p>
+            </div>
+            <div class="practice-bar">
+              <button class="rec-btn" onclick="toggleRecording(this, 'q11')"><span class="rec-dot"></span>הקלטה</button>
+              <div class="transcript-area empty" id="t-q11">לחצי על הקלטה...</div>
+              <button class="clear-btn" onclick="clearTranscript('q11')" title="נקה">✕</button>
+            </div>
+            <button class="mark-done-btn" onclick="markDone(this)">✓ תרגלתי</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION: ארכיטקטורה -->
+    <div class="section" id="sec-c">
+      <div class="section-header" onclick="toggleSection(this)">
+        <div class="section-icon" style="background:rgba(79,209,160,.15)">🏗️</div>
+        <span class="section-title">חלק ג — ארכיטקטורת המערכת</span>
+        <span class="section-count">4</span>
+        <span class="section-chevron open">▾</span>
+      </div>
+      <div class="section-body">
+        <div class="q-card" data-id="q12">
+          <div class="q-header" onclick="toggleCard(this)">
+            <div class="q-num">12</div>
+            <div class="q-text">"תסבירי לי את ה-ERD"</div>
+            <div class="q-toggle">תשובה ▾</div>
+          </div>
+          <div class="q-body">
+            <div class="answer-box">
+              <p>הישות המרכזית היא <strong>Registration</strong> — junction table שמחברת Contact ל-Event.</p>
+              <ul>
+                <li><strong>Contact</strong> — אדם שנרשם (שם, מייל, טלפון)</li>
+                <li><strong>Organization</strong> — הגוף שהוא שייך אליו (1:N עם Contact)</li>
+                <li><strong>Event</strong> — האירוע עצמו (שם, תאריך, קיבולת)</li>
+                <li><strong>Registration</strong> — ה-N:N — מי נרשם לאיזה אירוע + סטטוס</li>
+              </ul>
+              <p><strong>למה הסטטוס ב-Registration ולא ב-Contact?</strong> כי הסטטוס שייך להקשר הספציפי: "ישמעאל נרשם לאירוע מרץ — רשימת המתנה. נרשם לאפריל — מאושר." אותו אדם, שני סטטוסים שונים.</p>
+            </div>
+            <div class="practice-bar">
+              <button class="rec-btn" onclick="toggleRecording(this, 'q12')"><span class="rec-dot"></span>הקלטה</button>
+              <div class="transcript-area empty" id="t-q12">לחצי על הקלטה...</div>
+              <button class="clear-btn" onclick="clearTranscript('q12')" title="נקה">✕</button>
+            </div>
+            <button class="mark-done-btn" onclick="markDone(this)">✓ תרגלתי</button>
+          </div>
+        </div>
+
+        <div class="q-card" data-id="q13">
+          <div class="q-header" onclick="toggleCard(this)">
+            <div class="q-num">13</div>
+            <div class="q-text">"למה אין קשר 1:1 ב-ERD שלך?"</div>
+            <div class="q-toggle">תשובה ▾</div>
+          </div>
+          <div class="q-body">
+            <div class="answer-box">
+              <p>קשר 1:1 אמיתי = גם צד A וגם צד B — בדיוק אחד. כמו <strong>דרכון לאדם</strong>.</p>
+              <p>Contact→Organization נראה כמו 1:1 כי כל איש קשר שייך לארגון אחד — אבל ארגון יכול להכיל הרבה אנשי קשר. זה <strong>1:N, לא 1:1</strong>.</p>
+            </div>
+            <div class="practice-bar">
+              <button class="rec-btn" onclick="toggleRecording(this, 'q13')"><span class="rec-dot"></span>הקלטה</button>
+              <div class="transcript-area empty" id="t-q13">לחצי על הקלטה...</div>
+              <button class="clear-btn" onclick="clearTranscript('q13')" title="נקה">✕</button>
+            </div>
+            <button class="mark-done-btn" onclick="markDone(this)">✓ תרגלתי</button>
+          </div>
+        </div>
+
+        <div class="q-card" data-id="q14">
+          <div class="q-header" onclick="toggleCard(this)">
+            <div class="q-num">14</div>
+            <div class="q-text">"תסבירי את ה-Workflow של Make"</div>
+            <div class="q-toggle">תשובה ▾</div>
+          </div>
+          <div class="q-body">
+            <div class="answer-box">
+              <p><strong>הזרימה:</strong></p>
+              <p style="font-family:monospace;font-size:12.5px;background:rgba(0,0,0,.3);padding:10px;border-radius:8px;line-height:2">
+                טופס נשלח → Webhook ב-Make → Parse + Validate<br>
+                → האם איש קשר קיים?<br>
+                &nbsp;&nbsp;כן → בדיקת כפילות הרשמה<br>
+                &nbsp;&nbsp;לא → יצירת איש קשר + בדיקת ארגון<br>
+                → האם האירוע בתוך deadline?<br>
+                → האם יש מקום? (קיבולת)<br>
+                &nbsp;&nbsp;כן → אישור: מייל + יומן + WhatsApp + עדכון סמוב<br>
+                &nbsp;&nbsp;לא → רשימת המתנה
+              </p>
+              <p><strong>חשוב להדגיש:</strong> כל branch מטפל בשגיאה בצורה שקופה — המשתמש מקבל פידבק ברור.</p>
+            </div>
+            <div class="practice-bar">
+              <button class="rec-btn" onclick="toggleRecording(this, 'q14')"><span class="rec-dot"></span>הקלטה</button>
+              <div class="transcript-area empty" id="t-q14">לחצי על הקלטה...</div>
+              <button class="clear-btn" onclick="clearTranscript('q14')" title="נקה">✕</button>
+            </div>
+            <button class="mark-done-btn" onclick="markDone(this)">✓ תרגלתי</button>
+          </div>
+        </div>
+
+        <div class="q-card" data-id="q15">
+          <div class="q-header" onclick="toggleCard(this)">
+            <div class="q-num">15</div>
+            <div class="q-text">"מה קורה אם Make 'נופל'?"</div>
+            <div class="q-toggle">תשובה ▾</div>
+          </div>
+          <div class="q-body">
+            <div class="answer-box">
+              <ul>
+                <li>Make מגיב ל-webhook — אם לא נקלט, ה-submission נאבד.</li>
+                <li>מיטיגציה: הגדרת <strong>error handler</strong> ב-Make שסוגר webhook לקובץ/מייל.</li>
+                <li>פתרון יותר robust: <strong>אחסון כל ה-submissions ב-Google Sheets קודם</strong>, ואז Make מעבד משם.</li>
+              </ul>
+            </div>
+            <div class="practice-bar">
+              <button class="rec-btn" onclick="toggleRecording(this, 'q15')"><span class="rec-dot"></span>הקלטה</button>
+              <div class="transcript-area empty" id="t-q15">לחצי על הקלטה...</div>
+              <button class="clear-btn" onclick="clearTranscript('q15')" title="נקה">✕</button>
+            </div>
+            <button class="mark-done-btn" onclick="markDone(this)">✓ תרגלתי</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION: שאלות לכידה -->
+    <div class="section" id="sec-trap">
+      <div class="section-header" onclick="toggleSection(this)">
+        <div class="section-icon" style="background:rgba(247,106,124,.15)">⚡</div>
+        <span class="section-title">שאלות "לכידה" — הקשות לצפות</span>
+        <span class="section-count">4</span>
+        <span class="section-chevron open">▾</span>
+      </div>
+      <div class="section-body">
+
+        <div class="q-card" data-id="q16">
+          <div class="q-header" onclick="toggleCard(this)">
+            <div class="q-num">16</div>
+            <div class="q-text">"המצגת שלך מציגה פתרון מושלם — מה עשוי לא לעבוד?"</div>
+            <div class="q-toggle">תשובה ▾</div>
+          </div>
+          <div class="q-body">
+            <div class="answer-box">
+              <ul>
+                <li>הנחה שה-team יאמץ את הכלי החדש מהר. במציאות — <strong>צריך הדרכה</strong>.</li>
+                <li>הנחה שה-API של Make עם הכלי החדש תקינה. תמיד <strong>לבדוק sandbox קודם</strong>.</li>
+                <li>הנחה שהדאטה ב-Monday נקייה — בפועל, כנראה <strong>יש כפילויות ושגיאות</strong>.</li>
+              </ul>
+            </div>
+            <div class="practice-bar">
+              <button class="rec-btn" onclick="toggleRecording(this, 'q16')"><span class="rec-dot"></span>הקלטה</button>
+              <div class="transcript-area empty" id="t-q16">לחצי על הקלטה...</div>
+              <button class="clear-btn" onclick="clearTranscript('q16')" title="נקה">✕</button>
+            </div>
+            <button class="mark-done-btn" onclick="markDone(this)">✓ תרגלתי</button>
+          </div>
+        </div>
+
+        <div class="q-card" data-id="q17">
+          <div class="q-header" onclick="toggleCard(this)">
+            <div class="q-num">17</div>
+            <div class="q-text">"יש לנו כבר Fillout — למה לשנות מה שעובד?"</div>
+            <div class="q-toggle">תשובה ▾</div>
+          </div>
+          <div class="q-body">
+            <div class="answer-box">
+              <p>"<strong>עובד</strong>" ו-"<strong>נגיש</strong>" הם לא אותו דבר. אם אנחנו לא יכולים לאשר שהכלי נגיש — זה לא עובד לכולם.</p>
+              <p>בנוסף: לא בהכרח להחליף מיד. אבל כדאי לבדוק — ואם מחליפים, <strong>עדיף לפני שמגיעה תלונה</strong>.</p>
+            </div>
+            <div class="practice-bar">
+              <button class="rec-btn" onclick="toggleRecording(this, 'q17')"><span class="rec-dot"></span>הקלטה</button>
+              <div class="transcript-area empty" id="t-q17">לחצי על הקלטה...</div>
+              <button class="clear-btn" onclick="clearTranscript('q17')" title="נקה">✕</button>
+            </div>
+            <button class="mark-done-btn" onclick="markDone(this)">✓ תרגלתי</button>
+          </div>
+        </div>
+
+        <div class="q-card" data-id="q18">
+          <div class="q-header" onclick="toggleCard(this)">
+            <div class="q-num">18</div>
+            <div class="q-text">"מה אם הצוות מתנגד לשינוי?"</div>
+            <div class="q-toggle">תשובה ▾</div>
+          </div>
+          <div class="q-body">
+            <div class="answer-box">
+              <p>שינוי שממוקד ב<strong>סיסטם</strong> (לא בעבודה שלהם) קל יותר לקבל. הטופס מוחלף, הם עדיין ממשיכים לעבוד ב-Monday.</p>
+              <p>האימייל לצוות שכתבתי מציג את ה-"<strong>למה</strong>" לפני ה-"מה" — זו נקודה חשובה בניהול שינוי.</p>
+            </div>
+            <div class="practice-bar">
+              <button class="rec-btn" onclick="toggleRecording(this, 'q18')"><span class="rec-dot"></span>הקלטה</button>
+              <div class="transcript-area empty" id="t-q18">לחצי על הקלטה...</div>
+              <button class="clear-btn" onclick="clearTranscript('q18')" title="נקה">✕</button>
+            </div>
+            <button class="mark-done-btn" onclick="markDone(this)">✓ תרגלתי</button>
+          </div>
+        </div>
+
+        <div class="q-card" data-id="q19">
+          <div class="q-header" onclick="toggleCard(this)">
+            <div class="q-num">19</div>
+            <div class="q-text">"ה-ERD שלך מורכב — האם הצוות ב-HaKaveret יכול לנהל את זה?"</div>
+            <div class="q-toggle">תשובה ▾</div>
+          </div>
+          <div class="q-body">
+            <div class="answer-box">
+              <p>ה-ERD הוא ייצוג הלוגיקה, לא מה שהמשתמשים רואים. ב-Monday הם עובדים עם <strong>boards ו-views</strong> — לא עם טבלאות.</p>
+              <p>המורכבות <strong>מסתתרת ב-Make</strong>. הצוות רואה רק את הפלט: "הרישום אושר" / "נכנסת לרשימת המתנה".</p>
+            </div>
+            <div class="practice-bar">
+              <button class="rec-btn" onclick="toggleRecording(this, 'q19')"><span class="rec-dot"></span>הקלטה</button>
+              <div class="transcript-area empty" id="t-q19">לחצי על הקלטה...</div>
+              <button class="clear-btn" onclick="clearTranscript('q19')" title="נקה">✕</button>
+            </div>
+            <button class="mark-done-btn" onclick="markDone(this)">✓ תרגלתי</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION: שאלות לשאול -->
+    <div class="section" id="sec-ask">
+      <div class="section-header" onclick="toggleSection(this)">
+        <div class="section-icon" style="background:rgba(124,106,247,.15)">💬</div>
+        <span class="section-title">שאלות שכדאי לשאול אותם</span>
+        <span class="section-count">4</span>
+        <span class="section-chevron open">▾</span>
+      </div>
+      <div class="section-body">
+        <div class="tips-grid">
+          <div class="tip-item"><span class="tip-icon">❓</span><span>"מה הכי כואב לכם עכשיו במערכות הקיימות?" — מראה שאת חושבת מעבר למטלה.</span></div>
+          <div class="tip-item"><span class="tip-icon">❓</span><span>"מי עוד מעורב בהחלטות על מערכות — יש צוות טכני פנימי?" — הבנה של סביבת העבודה.</span></div>
+          <div class="tip-item"><span class="tip-icon">❓</span><span>"מה קורה עם ה-50% השנייה — האם מצפים שאתגמש בפועל?" — שאלה לגיטימית ומציאותית.</span></div>
+          <div class="tip-item"><span class="tip-icon">❓</span><span>"מה ה-timeline לכניסה לתפקיד?" — מראה רצינות.</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION: טיפים -->
+    <div class="section" id="sec-tips">
+      <div class="section-header" onclick="toggleSection(this)">
+        <div class="section-icon" style="background:rgba(247,162,106,.15)">💡</div>
+        <span class="section-title">טיפים לראיון עצמו</span>
+        <span class="section-count">4</span>
+        <span class="section-chevron open">▾</span>
+      </div>
+      <div class="section-body">
+        <div class="tips-grid">
+          <div class="tip-item"><span class="tip-icon">🎯</span><span><strong>כשלא יודעת — אמרי שתבדקי.</strong> "אין לי את המספר המדויק בעל פה, אבל הגיוני שזה X ואני בודקת ומחזירה" עדיף על ניחוש.</span></div>
+          <div class="tip-item"><span class="tip-icon">📊</span><span><strong>חבר כל תשובה לתוצאה.</strong> לא "בניתי ERD" — "כדי שכשמישהו מבטל רישום, המערכת תדע אוטומטית להכניס את האחד מהמתנה."</span></div>
+          <div class="tip-item"><span class="tip-icon">💰</span><span><strong>הרקע הפיננסי שלך הוא יתרון — השתמשי בו.</strong> "כרו"ח לשעבר, אני מסתכלת על כל מערכת גם דרך עלות-תועלת."</span></div>
+          <div class="tip-item"><span class="tip-icon">⚡</span><span><strong>50% = יתרון, לא מגבלה.</strong> "אני מביאה ניסיון מהשטח ביומיום — לא רק ידע תיאורטי."</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION: מילון -->
+    <div class="section" id="sec-glossary">
+      <div class="section-header" onclick="toggleSection(this)">
+        <div class="section-icon" style="background:rgba(79,158,248,.15)">📖</div>
+        <span class="section-title">מילון מונחים מהיר</span>
+        <span class="section-count">7</span>
+        <span class="section-chevron open">▾</span>
+      </div>
+      <div class="section-body">
+        <div class="glossary-grid">
+          <div class="gloss-item"><div class="gloss-term">WCAG 2.1 AA</div><div class="gloss-def">תקן נגישות אינטרנטי בינלאומי — הרף שרוב החוקים דורשים</div></div>
+          <div class="gloss-item"><div class="gloss-term">ת"י 5568</div><div class="gloss-def">הגרסה הישראלית של WCAG</div></div>
+          <div class="gloss-item"><div class="gloss-term">ERD</div><div class="gloss-def">Entity Relationship Diagram — מפת הדאטה</div></div>
+          <div class="gloss-item"><div class="gloss-term">Junction Table</div><div class="gloss-def">טבלת ג'נקשן — מממשת קשר N:N בין שתי ישויות</div></div>
+          <div class="gloss-item"><div class="gloss-term">Webhook</div><div class="gloss-def">נקודת קצה שמאפשרת ל-Make לקבל נתונים ברגע שהטופס נשלח</div></div>
+          <div class="gloss-item"><div class="gloss-term">Smoove</div><div class="gloss-def">מערכת ה-Email Marketing של הארגון</div></div>
+          <div class="gloss-item"><div class="gloss-term">Make.com</div><div class="gloss-def">פלטפורמת אוטומציה (כמו Zapier אבל חזקה יותר)</div></div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+// ── Section toggle ──
+function toggleSection(header) {
+  const body = header.nextElementSibling;
+  const chev = header.querySelector('.section-chevron');
+  const isOpen = body.style.display !== 'none' && body.style.display !== '';
+  if (isOpen) {
+    body.style.display = 'none';
+    chev.classList.remove('open');
+  } else {
+    body.style.display = 'flex';
+    chev.classList.add('open');
+  }
+}
+
+// ── Card toggle ──
+function toggleCard(header) {
+  const body = header.nextElementSibling;
+  const toggle = header.querySelector('.q-toggle');
+  const isOpen = body.classList.contains('open');
+  if (isOpen) {
+    body.classList.remove('open');
+    toggle.textContent = 'תשובה ▾';
+  } else {
+    body.classList.add('open');
+    toggle.textContent = 'סגור ▴';
+  }
+}
+
+// ── Mark done ──
+let doneCount = 0;
+const totalCards = document.querySelectorAll('.q-card[data-id]').length;
+
+function markDone(btn) {
+  const card = btn.closest('.q-card');
+  const isDone = card.classList.contains('done');
+  if (isDone) {
+    card.classList.remove('done');
+    btn.textContent = '✓ תרגלתי';
+    doneCount = Math.max(0, doneCount - 1);
+  } else {
+    card.classList.add('done');
+    btn.textContent = '✔ תורגל';
+    doneCount++;
+  }
+  updateProgress();
+}
+
+function updateProgress() {
+  const pct = totalCards > 0 ? Math.round((doneCount / totalCards) * 100) : 0;
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('progress-text').textContent = doneCount + ' / ' + totalCards;
+}
+
+updateProgress();
+
+// ── Smooth scroll ──
+function scrollTo(id) {
+  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  const sectionMap = {
+    'sec-open':'.nav-item:nth-child(2)','sec-a':'.nav-item:nth-child(3)',
+    'sec-b':'.nav-item:nth-child(4)','sec-c':'.nav-item:nth-child(5)',
+    'sec-trap':'.nav-item:nth-child(6)','sec-ask':'.nav-item:nth-child(7)',
+    'sec-tips':'.nav-item:nth-child(8)','sec-glossary':'.nav-item:nth-child(9)'
+  };
+  const sel = sectionMap[id];
+  if (sel) document.querySelector(sel)?.classList.add('active');
+}
+
+// ── Speech Recognition / Transcription ──
+const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+let activeRec = null;
+let activeQid = null;
+
+function toggleRecording(btn, qid) {
+  if (!SpeechRecognition) {
+    alert('הדפדפן שלך לא תומך בזיהוי קול. נסי ב-Chrome.');
+    return;
+  }
+
+  // Stop current if running
+  if (activeRec && activeQid === qid) {
+    activeRec.stop();
+    return;
+  }
+  if (activeRec) {
+    activeRec.stop();
+  }
+
+  const rec = new SpeechRecognition();
+  rec.lang = 'he-IL';
+  rec.interimResults = true;
+  rec.continuous = true;
+
+  activeRec = rec;
+  activeQid = qid;
+  btn.classList.add('recording');
+  btn.innerHTML = '<span class="rec-dot"></span>עצור';
+
+  const area = document.getElementById('t-' + qid);
+  area.classList.remove('empty');
+
+  let finalText = area.dataset.final || '';
+
+  rec.onresult = function(e) {
+    let interim = '';
+    for (let i = e.resultIndex; i < e.results.length; i++) {
+      if (e.results[i].isFinal) {
+        finalText += e.results[i][0].transcript + ' ';
+      } else {
+        interim += e.results[i][0].transcript;
+      }
+    }
+    area.textContent = finalText + interim;
+    area.dataset.final = finalText;
+  };
+
+  rec.onerror = function(e) {
+    if (e.error === 'not-allowed') {
+      alert('אנא אפשרי גישה למיקרופון בדפדפן.');
+    }
+    stopRec(btn, qid, area);
+  };
+
+  rec.onend = function() {
+    stopRec(btn, qid, area);
+  };
+
+  rec.start();
+}
+
+function stopRec(btn, qid, area) {
+  btn.classList.remove('recording');
+  btn.innerHTML = '<span class="rec-dot"></span>הקלטה';
+  if (!area.textContent.trim()) {
+    area.classList.add('empty');
+    area.textContent = 'לחצי על הקלטה...';
+  }
+  activeRec = null;
+  activeQid = null;
+}
+
+function clearTranscript(qid) {
+  if (activeQid === qid && activeRec) {
+    activeRec.stop();
+  }
+  const area = document.getElementById('t-' + qid);
+  area.textContent = 'לחצי על הקלטה...';
+  area.classList.add('empty');
+  area.dataset.final = '';
+}
+</script>
+</body>
+</html>
